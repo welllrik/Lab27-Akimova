@@ -70,6 +70,14 @@ try
     Console.WriteLine($"Количество участников: {restored.Count}");
     PrintResults(restored);
     Console.WriteLine($"Журнал сохранён: {Path.GetFullPath(path)}");
+
+    Console.Write("Введите границу для отбора: ");
+    int limit = ReadScore();
+
+    Dictionary<string, int> selected = SelectResults(restored, limit);
+    string selectedPath = Path.Combine(dataDirectory, "selected-results.json");
+    SaveResults(selectedPath, selected);
+    Console.WriteLine($"Отобранные участники сохранены: {Path.GetFullPath(selectedPath)}");
 }
 catch (JsonException)
 {
@@ -151,4 +159,19 @@ Dictionary<string, int> LoadResults(string path)
     }
 
     return results;
+}
+
+Dictionary<string, int> SelectResults(Dictionary<string, int> results, int limit)
+{
+    Dictionary<string, int> selected = new Dictionary<string, int>();
+
+    foreach (KeyValuePair<string, int> entry in results)
+    {
+        if (entry.Value >= limit)
+        {
+            selected[entry.Key] = entry.Value;
+        }
+    }
+
+    return selected;
 }
