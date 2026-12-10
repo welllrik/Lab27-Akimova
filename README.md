@@ -40,4 +40,6 @@ data/results.json — словарь «имя — результат».
 ## Результат
 
 ![Результат программы] 
+<img width="757" height="425" alt="image" src="https://github.com/user-attachments/assets/0e06d459-0a39-4a43-89a2-1a49f964f40b" />
+
 
